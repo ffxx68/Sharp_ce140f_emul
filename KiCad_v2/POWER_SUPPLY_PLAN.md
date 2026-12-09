@@ -25,10 +25,10 @@ ready for fabrication. The PCB has not been updated with the power path.
 
 ### 1. USB/battery power path — added to schematic, validation pending
 
-- Added D5 B240A between USB `+5V` and `SYS_RAW`, Q1 AO3401A between
-  `V_BAT` and `SYS_RAW`, and R17, a 100 kΩ gate pull-down. Charger U4 remains
+- Added D5 B240A between USB `+5V_USB` and `PWR_IN`, Q1 AO3401A between
+  `V_BAT` and `PWR_IN`, and R17, a 100 kΩ gate pull-down. Charger U4 remains
   directly connected to J5 and C11 on the `V_BAT` net.
-- S1 switches `SYS_RAW` to `VCC` independently of charging. Connectivity was
+- S1 switches `PWR_IN` to `VCC` independently of charging. Connectivity was
   checked in the exported netlist; this does not verify electrical behavior.
 - With low USB voltage, a fully charged battery or a high load, the voltage
   drop across D5 may allow the battery to supply part of the load and affect

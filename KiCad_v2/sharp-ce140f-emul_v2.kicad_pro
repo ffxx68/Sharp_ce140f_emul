@@ -711,6 +711,10 @@
       {
         "netclass": "Power",
         "pattern": "/V_BAT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/SYS_RAW"
       }
     ]
   },
@@ -895,7 +899,7 @@
         "uuid": "0a69f9ff-0a01-489e-98a1-2867f9a453c7"
       }
     ],
-    "used_designators": "",
+    "used_designators": "#PWR27,#PWR43-44",
     "variants": []
   },
   "sheets": [
