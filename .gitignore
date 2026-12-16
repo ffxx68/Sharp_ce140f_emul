@@ -16,3 +16,13 @@ Release/
 *.bin
 *.elf
 build.log
+
+# File Gerber generati da KiCad
+/KiCad_v2/gerber/
+
+# Backups, etc.
+/KiCad_v2/*.pos
+/KiCad_v2/*.csv
+/KiCad_v2/vcs.xml
+# IntelliJ IDEA
+/KiCad_v2/.idea/
