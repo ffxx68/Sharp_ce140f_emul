@@ -104,16 +104,95 @@ With respect to the communication protocol, I've tried to summarize here what we
 
 ## Software installation
 
-Pre-built binaries can be found in
+Pre-built binaries are available from [Releases](https://github.com/ffxx68/Sharp_ce140f_emul/releases).
+Use a binary built for the board revision and pin mapping in use: the v1 Nucleo
+and the draft v2 board do not have the same wiring. The `pcb_v2` branch contains
+the v2 firmware mapping; **do not assume an existing release supports v2.**
 
-[Releases](https://github.com/ffxx68/Sharp_ce140f_emul/releases)
+### Board v1: Nucleo drag-and-drop
 
-at various stages in the software evolution, with version numbering suggesting the more recent one.
+Connect the Nucleo's USB port to the PC and copy the v1-compatible `.bin` file to
+the virtual drive exposed by its onboard ST-Link. The drive is typically named
+`NODE_L432KC`, `NOD_L432KC`, or `NUCLEO`. Wait for the copy to finish; the
+ST-Link programs the microcontroller and starts the firmware.
 
-To install a binary, download the .bin file on your PC and drag the file to the device shown as a virtual disk drive, when plugged in to a PC USB port.
-This applies to Windows OS. 
+### Board v2: USB DFU or SWD
 
-Under Linux, the ST-Link mounts the board as a USB mass storage, e.g. `/Volumes/NODE_L432KC`, `/Volumes/NOD_L432KC`, `/Volumes/NUCLEO*`.
+**The v2 hardware is a draft and these procedures have not been validated on a
+finished board.** Before use, complete and validate the power circuitry described
+in [the power supply plan](KiCad_v2/POWER_SUPPLY_PLAN.md), update the PCB from
+the schematic, and verify the relevant connections and 3.3 V supply. Do not
+assume that a net assignment alone means a PCB track is connected.
+
+Install [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html)
+and obtain a v2-compatible `.bin` file. Both methods below program the application
+at `0x08000000`, the flash origin in this project's linker script. Keep the
+board powered throughout programming and verification.
+
+#### USB: factory DFU bootloader
+
+The STM32L432's factory bootloader can program flash through USB DFU without
+USB support in the application firmware. The v2 schematic connects micro-USB
+J3 D- and D+ to U2 PA11 and PA12, respectively. Unlike the Nucleo's ST-Link,
+DFU does **not** create a drag-and-drop drive; `make flash` is also specific to
+the Nucleo drive.
+
+1. Disconnect the Sharp computer. With the board unpowered, close BOOT0
+   solder jumper JP1. This connects BOOT0 to 3.3 V; R1 normally pulls BOOT0
+   low when JP1 is open. JP1 is a solder jumper, not a removable shunt.
+2. Connect J3 to the PC with a **data-capable** USB cable and turn on the
+   board. Ensure the MCU receives a stable 3.3 V supply. If the board was
+   already powered, assert and release NRST after setting BOOT0 high.
+3. Open STM32CubeProgrammer, select **USB**, refresh the port list, select the
+   detected device, and connect. On Windows, install the DFU driver supplied
+   with STM32CubeProgrammer if the device is not recognized.
+4. Open **Erasing & Programming**, select the `.bin` file, enter start address
+   `0x08000000`, enable verification, and start programming. Confirm that both
+   programming and verification succeed.
+5. Disconnect from the programmer, turn off the board, open JP1 again, and
+   power on or reset the board. BOOT0 must be low at reset to run the
+   application. Confirm that the emulator starts normally.
+
+If DFU does not appear, check the cable, power, D+/D- continuity, BOOT0 and
+reset sequence. Boot selection also depends on the MCU's option bytes: consult
+the STM32L432 reference manual and [AN2606](https://www.st.com/resource/en/application_note/an2606-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf).
+In particular, the physical BOOT0 pin must be selected and the boot
+configuration must select system memory. Read option bytes with SWD if needed;
+do not change boot or protection settings without understanding their effects.
+Keep the Sharp disconnected while troubleshooting to avoid interference from
+other signals during bootloader interface detection.
+
+#### SWD: external ST-Link
+
+Use an ST-Link-compatible probe and a 1.27 mm, 10-pin cable or individually
+wired adapter. J6 in the v2 design uses the following connections:
+
+| J6 pin | Signal | Probe connection |
+|---|---|---|
+| 1 | +3V3 | Target voltage reference (VTref) |
+| 2 | SWDIO, through R13 | SWDIO |
+| 3, 5 or 9 | GND | GND |
+| 4 | SWCLK, through R15 | SWCLK |
+| 10 | NRST | NRST, recommended for recovery |
+
+1. Disconnect power and the Sharp computer. Check J6 pin 1 and cable
+   orientation against the actual PCB and probe documentation; do not rely
+   solely on the connector shape. Connect VTref, GND, SWDIO, SWCLK and,
+   preferably, NRST. VTref is a **voltage reference**, not necessarily a
+   power output: use a verified target supply and do not connect 5 V to it.
+2. Leave JP1 open for normal boot. Connect the probe to the PC and power the
+   target with a stable 3.3 V supply using the validated board power path.
+   Confirm the probe detects the target voltage.
+3. In STM32CubeProgrammer, select **ST-LINK**, choose **SWD**, and connect.
+   If normal connection fails, try a lower SWD frequency or **connect under
+   reset**, with NRST connected.
+4. Under **Erasing & Programming**, select the v2 `.bin`, set the start
+   address to `0x08000000`, enable verification, and start programming.
+   Confirm both programming and verification succeed.
+5. Reset the target and confirm the emulator starts. Disconnect from
+   STM32CubeProgrammer, turn off the target, and then disconnect the probe.
+   SWD can also be used to recover a device whose application does not start
+   or to inspect its boot option bytes.
 
 ## Software build
 
