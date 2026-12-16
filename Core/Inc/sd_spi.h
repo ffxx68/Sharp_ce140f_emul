@@ -1,11 +1,11 @@
 /*
  * sd_spi.h - MMC/SDC (in SPI mode) low level driver for the CE-140F emulator
  *
- * PCB v1 wiring (Nucleo-L432KC):
- *    SCK  = PA5  (SPI1_SCK,  AF5)   NOTE: solder bridge SB16 must be open
- *    MISO = PA6  (SPI1_MISO, AF5)   NOTE: solder bridge SB18 must be open
+ * PCB v2 wiring:
+ *    SCK  = PA1  (SPI1_SCK,  AF5)
+ *    MISO = PA6  (SPI1_MISO, AF5)
  *    MOSI = PA7  (SPI1_MOSI, AF5)
- *    CS   = PB5  (plain GPIO output)
+ *    CS   = PB0  (plain GPIO output)
  *
  * This is the layer the CubeMX-generated FATFS/Target/user_diskio.c skeleton
  * was missing: without it every f_mount()/f_open() call fails and the emulator
@@ -27,7 +27,7 @@ extern "C" {
 #define SD_SPI_PRESCALER_SLOW   (6u << SPI_CR1_BR_Pos)  /* /128 -> 250 kHz, card init */
 #define SD_SPI_PRESCALER_FAST   (2u << SPI_CR1_BR_Pos)  /* /8   -> 4 MHz, normal use  */
 
-#define SD_CS_Pin               GPIO_PIN_5
+#define SD_CS_Pin               GPIO_PIN_0
 #define SD_CS_GPIO_Port         GPIOB
 
 /* Configures SPI1 and the CS pin. Call once, before MX_FATFS_Init(). */

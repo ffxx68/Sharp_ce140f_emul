@@ -370,17 +370,14 @@ void SendOutputData(void) {
     // (matches MBed's in_xxx.mode(PullNone) behavior)
     GPIO_InitTypeDef GPIO_InitStruct = {0};
 
-    // in_SEL_1 = PB1, in_SEL_2 = PB6 (on GPIOB)
-    GPIO_InitStruct.Pin = in_SEL_1_Pin | in_SEL_2_Pin;
-    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+    // The four data lines are shared bidirectional TXS channels.
+    GPIO_InitStruct.Pin = in_SEL_1_Pin | in_SEL_2_Pin | in_D_IN_Pin;
+    GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
-    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-
-    // in_D_OUT = PA10, in_D_IN = PA1 (on GPIOA)
-    GPIO_InitStruct.Pin = in_D_OUT_Pin | in_D_IN_Pin;
-    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+    GPIO_InitStruct.Pin = in_D_OUT_Pin;
+    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
     // Ensure ACK is low before starting
     ResetACK();
@@ -465,17 +462,13 @@ void SendOutputData(void) {
     // (matches MBed's in_xxx.mode(PullDown) behavior)
     GPIO_InitStruct = {0};
 
-    // in_SEL_1 = PB1, in_SEL_2 = PB6 (on GPIOB)
-    GPIO_InitStruct.Pin = in_SEL_1_Pin | in_SEL_2_Pin;
-    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-    GPIO_InitStruct.Pull = GPIO_PULLDOWN;
-    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-
-    // in_D_OUT = PA10, in_D_IN = PA1 (on GPIOA)
-    GPIO_InitStruct.Pin = in_D_OUT_Pin | in_D_IN_Pin;
+    // Restore the shared data lines to input mode after the response.
+    GPIO_InitStruct.Pin = in_SEL_1_Pin | in_SEL_2_Pin | in_D_IN_Pin;
     GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
     GPIO_InitStruct.Pull = GPIO_PULLDOWN;
     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+    GPIO_InitStruct.Pin = in_D_OUT_Pin;
+    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
     // Detach debug BUSY handlers
     irq_BUSY_rise = NULL;

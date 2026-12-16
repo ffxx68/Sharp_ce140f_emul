@@ -140,8 +140,9 @@ A DRAFT version of this v2 PCB is here:
 
 https://github.com/ffxx68/Sharp_ce140f_emul/tree/main/KiCad_v2
 
-but it's very far from the making, yet. 
-Firmware would need to be revised too.
+but it's very far from the making, yet. The `pcb_v2` branch aligns the firmware
+and CubeMX pinout with the remapped U1-to-U2 channels: U1 A1-A8 map to U2
+PA3, PA5, PB7, PB6, PB5, PA10, PA9, and PA8, respectively.
 
 ## Acknowledgements
 Many have contributed to make this project what it is.

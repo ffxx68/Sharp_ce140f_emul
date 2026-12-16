@@ -34,6 +34,7 @@ typedef struct {
 static const PinDef pinTable[] = {
     // --- outputs (emulator -> Sharp PC, via the level converter) ---
     { "ack",    out_ACK_GPIO_Port,   out_ACK_Pin,   true  },
+    { "xin",    out_X_IN_GPIO_Port,  out_X_IN_Pin,  true  },
     { "dout",   out_D_OUT_GPIO_Port, out_D_OUT_Pin, true  },
     { "din",    out_D_IN_GPIO_Port,  out_D_IN_Pin,  true  },
     { "sel1",   out_SEL_1_GPIO_Port, out_SEL_1_Pin, true  },
@@ -51,10 +52,11 @@ static const PinDef pinTable[] = {
 #define PIN_COUNT ((int)(sizeof(pinTable) / sizeof(pinTable[0])))
 
 // The four data lines, LSB first, as used by the protocol nibble encoding.
-static const int nibbleOutIdx[4] = { 3, 4, 1, 2 }; // sel1, sel2, dout, din
-static const int nibbleInIdx[4]  = { 10, 11, 8, 9 }; // isel1, isel2, idout, idin
+static const int nibbleOutIdx[4] = { 4, 5, 2, 3 }; // sel1, sel2, dout, din
+static const int nibbleInIdx[4]  = { 11, 12, 9, 10 }; // isel1, isel2, idout, idin
 
 static bool testActive = false;
+static void setInputPull(uint32_t pull);
 
 // ---------------------------------------------------------------------------
 // Console helpers
@@ -88,6 +90,7 @@ static const PinDef *findPin(const char *name) {
     // schematic vs. the firmware.
     static const struct { const char *alias; const char *canon; } aliases[] = {
         { "out_ack",   "ack"   }, { "o_ack",  "ack"   },
+        { "out_xin",   "xin"   }, { "x_in",   "xin"   },
         { "out_dout",  "dout"  }, { "o_dout", "dout"  }, { "d_out", "dout" },
         { "out_din",   "din"   }, { "o_din",  "din"   }, { "d_in",  "din"  },
         { "out_sel1",  "sel1"  }, { "o_sel1", "sel1"  }, { "sel_1", "sel1" },
@@ -123,6 +126,12 @@ static int pinLevel(const PinDef *p) {
 }
 
 static void pinWrite(const PinDef *p, int level) {
+    GPIO_InitTypeDef gi = {0};
+    gi.Pin = p->pin;
+    gi.Mode = GPIO_MODE_OUTPUT_PP;
+    gi.Pull = GPIO_NOPULL;
+    gi.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+    HAL_GPIO_Init(p->port, &gi);
     HAL_GPIO_WritePin(p->port, p->pin, level ? GPIO_PIN_SET : GPIO_PIN_RESET);
 }
 
@@ -147,9 +156,9 @@ static int pinNumber(uint16_t pinMask) {
 // Mask every protocol interrupt so the state machine cannot touch the bus
 // while we are poking at it by hand.
 static void suspendProtocol(void) {
-    HAL_NVIC_DisableIRQ(EXTI0_IRQn);    // in_X_OUT
+    HAL_NVIC_DisableIRQ(EXTI3_IRQn);    // in_BUSY
     HAL_NVIC_DisableIRQ(EXTI4_IRQn);    // user_BTN
-    HAL_NVIC_DisableIRQ(EXTI9_5_IRQn);  // in_BUSY
+    HAL_NVIC_DisableIRQ(EXTI9_5_IRQn);  // in_X_OUT
     irq_BUSY_rise = NULL;
     irq_BUSY_fall = NULL;
 }
@@ -160,10 +169,11 @@ static void resumeProtocol(void) {
     __HAL_GPIO_EXTI_CLEAR_IT(in_X_OUT_Pin);
     __HAL_GPIO_EXTI_CLEAR_IT(user_BTN_Pin);
     __HAL_GPIO_EXTI_CLEAR_IT(in_BUSY_Pin);
-    HAL_NVIC_ClearPendingIRQ(EXTI0_IRQn);
+    HAL_NVIC_ClearPendingIRQ(EXTI3_IRQn);
     HAL_NVIC_ClearPendingIRQ(EXTI4_IRQn);
     HAL_NVIC_ClearPendingIRQ(EXTI9_5_IRQn);
-    HAL_NVIC_EnableIRQ(EXTI0_IRQn);
+    setInputPull(GPIO_PULLDOWN);
+    HAL_NVIC_EnableIRQ(EXTI3_IRQn);
     HAL_NVIC_EnableIRQ(EXTI4_IRQn);
     HAL_NVIC_EnableIRQ(EXTI9_5_IRQn);
 }
@@ -180,15 +190,12 @@ static void allOutputsLow(void) {
 static void setInputPull(uint32_t pull) {
     GPIO_InitTypeDef gi = {0};
 
-    gi.Pin  = in_SEL_1_Pin | in_SEL_2_Pin;
-    gi.Mode = GPIO_MODE_INPUT;
-    gi.Pull = pull;
-    HAL_GPIO_Init(GPIOB, &gi);
-
-    gi.Pin  = in_D_OUT_Pin | in_D_IN_Pin;
+    gi.Pin  = in_SEL_1_Pin | in_SEL_2_Pin | in_D_IN_Pin;
     gi.Mode = GPIO_MODE_INPUT;
     gi.Pull = pull;
     HAL_GPIO_Init(GPIOA, &gi);
+    gi.Pin = in_D_OUT_Pin;
+    HAL_GPIO_Init(GPIOB, &gi);
 }
 
 // ---------------------------------------------------------------------------
@@ -230,7 +237,7 @@ static void printHelp(void) {
     tp_print("  low              drive every output low\r\n");
     tp_print("  help             this text\r\n");
     tp_print("  exit             leave test mode, resume protocol\r\n");
-    tp_print("pins: ack dout din sel1 sel2 led | ibusy ixout idout idin isel1 isel2\r\n");
+    tp_print("pins: ack xin dout din sel1 sel2 led | ibusy ixout idout idin isel1 isel2\r\n");
 }
 
 // ---------------------------------------------------------------------------

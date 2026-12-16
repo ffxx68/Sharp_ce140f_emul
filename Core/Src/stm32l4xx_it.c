@@ -214,9 +214,9 @@ void TIM6_DAC_IRQHandler(void)
 }
 
 /* USER CODE BEGIN 1 */
-void EXTI0_IRQHandler(void)
+void EXTI3_IRQHandler(void)
 {
-  HAL_GPIO_EXTI_IRQHandler(in_X_OUT_Pin);
+  HAL_GPIO_EXTI_IRQHandler(in_BUSY_Pin);
 }
 
 void EXTI4_IRQHandler(void)
@@ -226,6 +226,6 @@ void EXTI4_IRQHandler(void)
 
 void EXTI9_5_IRQHandler(void)
 {
-  HAL_GPIO_EXTI_IRQHandler(in_BUSY_Pin);
+  HAL_GPIO_EXTI_IRQHandler(in_X_OUT_Pin);
 }
 /* USER CODE END 1 */

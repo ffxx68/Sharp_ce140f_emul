@@ -6294,17 +6294,6 @@
 		)
 		(uuid "69971ad1-f543-40bb-86d0-7bb87ea0d53f")
 	)
-	(text "Does STM32L432 also requires external 1k5 pull-up on USB D+ line?"
-		(exclude_from_sim no)
-		(at 67.31 123.19 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "70621315-fd9c-481f-baf2-baa84025d8b8")
-	)
 	(text "1x bulk decoupling + 100nF per VDD pin"
 		(exclude_from_sim no)
 		(at 26.67 45.72 0)
@@ -6463,12 +6452,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "71abc99c-9ccf-4466-bf50-fd6fff8508b1")
-	)
-	(junction
-		(at 121.92 95.25)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "79271adf-d9a9-4cab-bc5e-be486e7da080")
 	)
 	(junction
 		(at 71.12 139.7)
@@ -6647,10 +6630,6 @@
 		(uuid "22260fea-e0d1-4a1f-942e-4ed072c7c6b0")
 	)
 	(no_connect
-		(at 133.35 148.59)
-		(uuid "5e318d67-0f83-42ea-b6fc-dd399ae7984a")
-	)
-	(no_connect
 		(at 120.65 146.05)
 		(uuid "73391382-d85f-4491-a4c8-805b672348ac")
 	)
@@ -6663,10 +6642,6 @@
 		(uuid "8b1d7195-f8fd-4868-be3d-e5229cbf4dd6")
 	)
 	(no_connect
-		(at 73.66 64.77)
-		(uuid "a092d3c6-23c6-4a57-9f35-6fbbda5f882c")
-	)
-	(no_connect
 		(at 265.43 62.23)
 		(uuid "ab7093c1-9b2f-4d15-9744-9f3b5ba10add")
 	)
@@ -6677,6 +6652,16 @@
 	(no_connect
 		(at 265.43 64.77)
 		(uuid "f8d38742-251e-4bf3-8319-d1e3adbaf25f")
+	)
+	(wire
+		(pts
+			(xy 133.35 148.59) (xy 140.97 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7bb1b81-cf07-453c-8dcb-8a699bbdf7c1")
 	)
 	(wire
 		(pts
@@ -8600,16 +8585,6 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 90.17) (xy 121.92 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ce304d9c-9a37-4c28-a06c-74c977986664")
-	)
-	(wire
-		(pts
 			(xy 234.95 60.96) (xy 234.95 64.77)
 		)
 		(stroke
@@ -9058,6 +9033,26 @@
 		)
 		(uuid "124bf272-883e-42e4-a17f-c51e97624a95")
 	)
+	(label "NRST"
+		(at 73.66 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "70fab1bb-8890-4304-bd5b-0721975777aa")
+	)
+	(label "NRST"
+		(at 140.97 148.59 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "dd4de355-5c0b-4592-9d35-ae03cd343798")
+	)
 	(label "PWR_IN"
 		(at 205.74 43.18 0)
 		(effects
@@ -9188,7 +9183,7 @@
 		)
 		(uuid "aa4663e4-2fb8-491e-9687-e7bb9a86d0c3")
 	)
-	(label "din"
+	(label "dout"
 		(at 81.28 167.64 0)
 		(effects
 			(font
@@ -9218,7 +9213,7 @@
 		)
 		(uuid "bf8361cc-c232-441a-b539-1173ce099c6d")
 	)
-	(label "dout"
+	(label "din"
 		(at 81.28 160.02 0)
 		(effects
 			(font
@@ -9295,7 +9290,7 @@
 			)
 		)
 	)
-	(global_label "PA8"
+	(global_label "PB5"
 		(shape input)
 		(at 34.29 167.64 180)
 		(fields_autoplaced yes)
@@ -9343,7 +9338,7 @@
 			)
 		)
 	)
-	(global_label "PA9"
+	(global_label "PA10"
 		(shape input)
 		(at 34.29 170.18 180)
 		(fields_autoplaced yes)
@@ -9438,7 +9433,7 @@
 			)
 		)
 	)
-	(global_label "PA2"
+	(global_label "PA3"
 		(shape input)
 		(at 34.29 157.48 180)
 		(fields_autoplaced yes)
@@ -9626,7 +9621,7 @@
 			)
 		)
 	)
-	(global_label "PA4"
+	(global_label "PB7"
 		(shape input)
 		(at 34.29 162.56 180)
 		(fields_autoplaced yes)
@@ -9650,7 +9645,7 @@
 			)
 		)
 	)
-	(global_label "PA5"
+	(global_label "PB6"
 		(shape input)
 		(at 34.29 165.1 180)
 		(fields_autoplaced yes)
@@ -9980,7 +9975,7 @@
 			)
 		)
 	)
-	(global_label "PA15"
+	(global_label "PA8"
 		(shape input)
 		(at 34.29 175.26 180)
 		(fields_autoplaced yes)
@@ -10121,7 +10116,7 @@
 			)
 		)
 	)
-	(global_label "PA3"
+	(global_label "PA5"
 		(shape input)
 		(at 34.29 160.02 180)
 		(fields_autoplaced yes)
@@ -10193,7 +10188,7 @@
 			)
 		)
 	)
-	(global_label "PA10"
+	(global_label "PA9"
 		(shape input)
 		(at 34.29 172.72 180)
 		(fields_autoplaced yes)
@@ -13352,173 +13347,6 @@
 			(project "sharp-ce140f-emul_v2"
 				(path "/0a69f9ff-0a01-489e-98a1-2867f9a453c7"
 					(reference "#PWR040")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_Small")
-		(at 121.92 87.63 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "00000000-0000-0000-0000-00005fb3cfdc")
-		(property "Reference" "R4"
-			(at 123.4186 86.4616 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1k5"
-			(at 123.4186 88.773 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "ce140f_library:R_0603_1608Metric"
-			(at 121.92 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 121.92 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 121.92 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C25867"
-			(at 121.92 87.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5a6f18f8-8d73-47b1-a873-53d386fa79ae")
-		)
-		(pin "2"
-			(uuid "a52c1f12-872d-4185-b139-464443e4b88e")
-		)
-		(instances
-			(project "sharp-ce140f-emul_v2"
-				(path "/0a69f9ff-0a01-489e-98a1-2867f9a453c7"
-					(reference "R4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3.3V")
-		(at 121.92 85.09 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "00000000-0000-0000-0000-00005fb4521d")
-		(property "Reference" "#PWR021"
-			(at 121.92 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 121.92 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 121.92 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 121.92 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 121.92 85.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4f7ea2ea-5d18-4325-9eab-ec7d32598585")
-		)
-		(instances
-			(project "sharp-ce140f-emul_v2"
-				(path "/0a69f9ff-0a01-489e-98a1-2867f9a453c7"
-					(reference "#PWR021")
 					(unit 1)
 				)
 			)

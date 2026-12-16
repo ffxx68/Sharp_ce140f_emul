@@ -192,8 +192,11 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /* Configure default output levels */
-  HAL_GPIO_WritePin(GPIOB, out_D_IN_Pin | infoLed_Pin | out_ACK_Pin, GPIO_PIN_RESET);
-  HAL_GPIO_WritePin(GPIOA, out_SEL_2_Pin | out_SEL_1_Pin | out_D_OUT_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, U1_OE_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOA, out_ACK_Pin | in_D_IN_Pin |
+                    in_SEL_1_Pin | in_SEL_2_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, out_X_IN_Pin | out_D_OUT_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, infoLed_Pin, GPIO_PIN_RESET);
 
   /* Configure USART2 pins */
   GPIO_InitStruct.Pin = VCP_TX_Pin;
@@ -207,42 +210,43 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
-  GPIO_InitStruct.Alternate = GPIO_AF3_USART2;
+  GPIO_InitStruct.Alternate = GPIO_AF7_USART2;
   HAL_GPIO_Init(VCP_RX_GPIO_Port, &GPIO_InitStruct);
 
   /* Configure protocol input pins */
   GPIO_InitStruct.Pin = in_X_OUT_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+  HAL_GPIO_Init(in_X_OUT_GPIO_Port, &GPIO_InitStruct);
 
   GPIO_InitStruct.Pin = in_BUSY_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING_FALLING;
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+  HAL_GPIO_Init(in_BUSY_GPIO_Port, &GPIO_InitStruct);
 
-  GPIO_InitStruct.Pin = in_D_IN_Pin | in_D_OUT_Pin;
+  GPIO_InitStruct.Pin = in_D_IN_Pin | in_SEL_1_Pin | in_SEL_2_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-
-  GPIO_InitStruct.Pin = in_SEL_1_Pin | in_SEL_2_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-  GPIO_InitStruct.Pull = GPIO_PULLDOWN;
+  GPIO_InitStruct.Pin = in_D_OUT_Pin;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
-  /* Configure protocol output pins */
-  GPIO_InitStruct.Pin = out_D_IN_Pin | infoLed_Pin | out_ACK_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
-  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-
-  GPIO_InitStruct.Pin = out_SEL_2_Pin | out_SEL_1_Pin | out_D_OUT_Pin;
+  /* Configure fixed protocol outputs. The data lines are shared bidirectional
+     channels and stay inputs until the emulator sends a response. */
+  GPIO_InitStruct.Pin = U1_OE_Pin | out_ACK_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  GPIO_InitStruct.Pin = out_X_IN_Pin;
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+  GPIO_InitStruct.Pin = infoLed_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
   GPIO_InitStruct.Pin = user_BTN_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
@@ -251,17 +255,17 @@ static void MX_GPIO_Init(void)
 
   /* EXTI interrupt Init.
    *
-   * BUSY (PA9, EXTI9_5) carries the actual bit/nibble clock and must be able
+   * BUSY (PA3, EXTI3) carries the actual bit/nibble clock and must be able
    * to pre-empt the others. startDeviceCodeSeq() runs inside the X_OUT handler
    * and can sit there for up to 140 ms (waiting for D_OUT, then two ACK_DELAY
    * pauses); at equal priority Cortex-M does not nest, so every BUSY pulse in
    * that window was lost - only one edge stays pending in hardware. That is the
    * "Device" with no "Device ID" in the logs. */
-  HAL_NVIC_SetPriority(EXTI9_5_IRQn, 2, 0);   /* BUSY - same as X_OUT, as Mbed */
-  HAL_NVIC_EnableIRQ(EXTI9_5_IRQn);
+  HAL_NVIC_SetPriority(EXTI3_IRQn, 2, 0);     /* BUSY */
+  HAL_NVIC_EnableIRQ(EXTI3_IRQn);
 
-  HAL_NVIC_SetPriority(EXTI0_IRQn, 2, 0);     /* X_OUT */
-  HAL_NVIC_EnableIRQ(EXTI0_IRQn);
+  HAL_NVIC_SetPriority(EXTI9_5_IRQn, 3, 0);  /* X_OUT */
+  HAL_NVIC_EnableIRQ(EXTI9_5_IRQn);
 
   HAL_NVIC_SetPriority(EXTI4_IRQn, 3, 0);     /* user button */
   HAL_NVIC_EnableIRQ(EXTI4_IRQn);

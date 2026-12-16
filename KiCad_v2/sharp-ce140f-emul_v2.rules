@@ -36,14 +36,14 @@
     Power "Via[0-1]_800:400_um-Power"
   )
   (class default
-    "/HSE_IN" "/HSE_OUT" /vccb VPP "Net-(D1-K)" "/usr_led" "Net-(D2-K)" "/mt_out2"
-    /vgg /busy /dout "/x_in" "/x_out" /din /ack /sel2
-    /sel1 +3.3VA /BOOT0 PA0 PA2 PA3 PA4 PA5
-    PA8 PA9 PA10 PA15 "USB_D+" SWO "Net-(J6-Pin_6)" "Net-(D3-A)"
-    "Net-(U4-STAT)" "SPI1_MOSI" "SPI1_SCK" "Net-(J6-Pin_2)" "Net-(J6-Pin_4)" "unconnected-(J6-Pin_7-Pad7)" "unconnected-(J6-Pin_8-Pad8)" "unconnected-(J6-Pin_10-Pad10)"
-    SWDIO "SD_CS" SWCLK "Net-(D4-K)" "/SYS_RAW" "unconnected-(S1-NC-Pad1)" "unconnected-(S1-PadMP1)" "unconnected-(S1-PadMP2)"
-    "unconnected-(S1-PadMP3)" "unconnected-(S1-PadMP4)" "USB_D-" "unconnected-(J3-ID-Pad4)" "unconnected-(U2-NRST-Pad4)" "SPI1_MISO" "SD_CD" PB5
-    PB6 PB7 "unconnected-(J4-DAT2-Pad1)" "unconnected-(J4-DAT1-Pad8)" "unconnected-(J4-DET_B-Pad9)" "Net-(U4-PROG)"
+    "/HSE_IN" "/HSE_OUT" /vccb VPP "Net-(D1-K)" "/usr_led" "Net-(D2-K)" "+5V_USB"
+    "/mt_out2" /vgg /busy /din "/x_in" "/x_out" /dout /ack
+    /sel2 /sel1 +3.3VA /BOOT0 PA0 PA3 PA5 PB7
+    PB6 PB5 PA10 PA9 PA8 SWO "Net-(J6-Pin_6)" "Net-(D3-A)"
+    "Net-(U4-STAT)" "SPI1_MOSI" "SPI1_SCK" "Net-(J6-Pin_2)" "Net-(J6-Pin_4)" "unconnected-(J6-Pin_7-Pad7)" "unconnected-(J6-Pin_8-Pad8)" /NRST
+    SWDIO "SD_CS" SWCLK "Net-(D4-K)" "/PWR_IN" "unconnected-(S1-NC-Pad1)" "unconnected-(S1-PadMP1)" "unconnected-(S1-PadMP2)"
+    "unconnected-(S1-PadMP3)" "unconnected-(S1-PadMP4)" "USB_D-" "USB_D+" "unconnected-(J3-ID-Pad4)" PA2 PA4 "SPI1_MISO"
+    "SD_CD" PA15 "unconnected-(J4-DAT2-Pad1)" "unconnected-(J4-DAT1-Pad8)" "unconnected-(J4-DET_B-Pad9)" "Net-(U4-PROG)"
     (clearance_class default)
     (via_rule default)
     (rule
@@ -54,7 +54,7 @@
     )
   )
   (class Power
-    +3V3 GND "/V_BAT" +5V VCC
+    +3V3 GND "/V_BAT" VCC
     (clearance_class Power)
     (via_rule Power)
     (rule

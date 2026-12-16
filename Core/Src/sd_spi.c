@@ -5,8 +5,7 @@
  * CubeIDE port never brought over (FATFS/Target/user_diskio.c was left as the
  * empty CubeMX skeleton, so every f_mount() failed).
  *
- * Same wiring as the Mbed version for the PCB v1 board:
- *      SDFileSystem sd(PA_7, PA_6, PA_5, PB_5, "sd"); // mosi, miso, sclk, cs
+ * PCB v2 wiring uses PA7/PA6/PA1/PB0 for MOSI/MISO/SCK/CS.
  */
 
 #include "sd_spi.h"
@@ -206,13 +205,19 @@ void SD_SPI_Init(void)
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
     HAL_GPIO_Init(SD_CS_GPIO_Port, &GPIO_InitStruct);
 
-    /* SCK / MISO / MOSI - SPI1 alternate function.
-       NOTE: PA5 and PA6 only work as digital pins with SB16/SB18 open. */
-    GPIO_InitStruct.Pin = GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7;
+    /* SCK / MISO / MOSI - SPI1 alternate function. */
+    GPIO_InitStruct.Pin = SD_SCK_Pin;
     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
-    GPIO_InitStruct.Pull = GPIO_PULLUP;     /* keeps MISO defined with no card */
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
     GPIO_InitStruct.Alternate = GPIO_AF5_SPI1;
+    HAL_GPIO_Init(SD_SCK_GPIO_Port, &GPIO_InitStruct);
+
+    GPIO_InitStruct.Pin = GPIO_PIN_7;
+    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+    GPIO_InitStruct.Pin = GPIO_PIN_6;
+    GPIO_InitStruct.Pull = GPIO_PULLUP;     /* keeps MISO defined with no card */
     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
     /* SPI1 straight through the registers: the HAL SPI module is not part of
