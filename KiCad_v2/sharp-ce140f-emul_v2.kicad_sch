@@ -6655,16 +6655,6 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 148.59) (xy 140.97 148.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d7bb1b81-cf07-453c-8dcb-8a699bbdf7c1")
-	)
-	(wire
-		(pts
 			(xy 223.52 82.55) (xy 220.98 82.55)
 		)
 		(stroke
@@ -7152,16 +7142,6 @@
 			(type default)
 		)
 		(uuid "31199944-82e7-4c23-a657-91280f1dd095")
-	)
-	(wire
-		(pts
-			(xy 127 95.25) (xy 121.92 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "335c1fb4-0af6-43dd-9406-42256fb216b8")
 	)
 	(wire
 		(pts
@@ -8465,7 +8445,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 95.25) (xy 121.92 95.25)
+			(xy 101.6 95.25) (xy 127 95.25)
 		)
 		(stroke
 			(width 0)
@@ -8662,6 +8642,16 @@
 			(type default)
 		)
 		(uuid "d69ba136-1ade-466d-b011-f45d0c2624d5")
+	)
+	(wire
+		(pts
+			(xy 133.35 148.59) (xy 140.97 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7bb1b81-cf07-453c-8dcb-8a699bbdf7c1")
 	)
 	(wire
 		(pts
@@ -9033,26 +9023,6 @@
 		)
 		(uuid "124bf272-883e-42e4-a17f-c51e97624a95")
 	)
-	(label "NRST"
-		(at 73.66 64.77 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "70fab1bb-8890-4304-bd5b-0721975777aa")
-	)
-	(label "NRST"
-		(at 140.97 148.59 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "dd4de355-5c0b-4592-9d35-ae03cd343798")
-	)
 	(label "PWR_IN"
 		(at 205.74 43.18 0)
 		(effects
@@ -9153,6 +9123,16 @@
 		)
 		(uuid "59b11702-51d5-4708-9d95-39796e69591e")
 	)
+	(label "NRST"
+		(at 73.66 64.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "70fab1bb-8890-4304-bd5b-0721975777aa")
+	)
 	(label "HSE_OUT"
 		(at 66.04 82.55 0)
 		(effects
@@ -9222,6 +9202,16 @@
 			(justify left bottom)
 		)
 		(uuid "c863bc3f-12e1-4a47-9e73-113340033abe")
+	)
+	(label "NRST"
+		(at 140.97 148.59 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "dd4de355-5c0b-4592-9d35-ae03cd343798")
 	)
 	(label "sel1"
 		(at 81.28 175.26 0)
